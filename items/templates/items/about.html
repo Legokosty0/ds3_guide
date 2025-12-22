@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}О проекте{% endblock %}
+
+{% block content %}
+<h2>О проекте</h2>
+
+<p>
+  Добро пожаловать в <strong>«Dark Souls III — Справочник предметов»</strong> — 
+  бесплатный, некоммерческий ресурс для игроков, созданный по любви к игре.
+</p>
+
+<h4>Что здесь можно найти?</h4>
+<ul>
+  <li>Подробные инструкции, как получить любой предмет.</li>
+  <li>Точные локации и условия (включая квесты, репутацию, предметы-триггеры).</li>
+  <li>Информацию о типе, эффектах и стоимости предметов.</li>
+  <li>Предупреждения о спойлерах — чтобы не испортить впечатление от игры.</li>
+</ul>
+
+<h4>Источники</h4>
+<ul>
+  <li><a href="https://darksouls3.wiki.fextralife.com/" target="_blank" rel="noopener">Fextralife Dark Souls III Wiki</a></li>
+  <li><a href="https://darksouls3.fandom.com/" target="_blank" rel="noopener">Dark Souls III Wiki (Fandom)</a></li>
+  <li>Личный опыт автора и сообщества игроков</li>
+</ul>
+
+<h4>Технические детали</h4>
+<p>Сайт разработан на Python + Django, хостится на <a href="https://render.com" target="_blank">Render</a>.  
+Исходный код доступен по запросу (хобби-проект).</p>
+
+<p class="text-muted mt-4">
+  Dark Souls™ — торговая марка компании FromSoftware.  
+  Данный сайт не аффилирован с FromSoftware или Bandai Namco и создан исключительно в ознакомительных целях.
+</p>
+{% endblock %}

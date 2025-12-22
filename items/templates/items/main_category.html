@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>{{ main_category.name }}</h2>
+    <a href="{% url 'home' %}" class="btn btn-outline-secondary">← Назад к категориям</a>
+</div>
+
+{% if subcategories %}
+    <h4>Подкатегории:</h4>
+    <div class="row mb-4">
+        {% for sub in subcategories %}
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ sub.name }}</h5>
+                        <a href="{% url 'category_items' sub.slug %}" class="btn btn-primary">Посмотреть предметы</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+{% if items %}
+    <h4>Последние предметы в категории:</h4>
+    <div class="row">
+        {% for item in items %}
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="card-title">{{ item.name }}</h6>
+                        <p class="text-muted small">{{ item.category.name }} | {{ item.location.name }}</p>
+                        <a href="{{ item.get_absolute_url }}" class="btn btn-sm btn-outline-primary">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="text-muted">В этой категории пока нет предметов.</p>
+{% endif %}
+{% endblock %}

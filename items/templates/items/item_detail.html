@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ item.name }} — Dark Souls III{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <h2>{{ item.name }}</h2>
+    {% if item.image %}
+      <img src="{{ item.image.url }}" class="img-fluid mb-3" alt="{{ item.name }}">
+    {% endif %}
+
+    <p><strong>Категория:</strong> {{ item.category.name }}</p>
+    <p><strong>Локация:</strong> {{ item.location.name }}</p>
+
+    {% if item.is_spoiler %}
+      <div class="alert alert-warning">⚠️ Внимание: информация содержит спойлеры!</div>
+    {% endif %}
+
+    <h4>Описание</h4>
+    <p>{{ item.description }}</p>
+
+    <h4>Как получить</h4>
+    <p>{{ item.how_to_get }}</p>
+
+    <!-- Комментарии -->
+    <h4 class="mt-5">Комментарии ({{ comments.count }})</h4>
+    {% for comment in comments %}
+      <div class="card mb-2">
+        <div class="card-body">
+          <h6 class="card-subtitle text-muted">{{ comment.author_name }} — {{ comment.created_at|date:"d.m.Y H:i" }}</h6>
+          <p class="card-text">{{ comment.text }}</p>
+        </div>
+      </div>
+    {% empty %}
+      <p>Комментариев пока нет.</p>
+    {% endfor %}
+
+    <!-- Форма добавления комментария -->
+    <h4 class="mt-4">Оставить комментарий</h4>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary">Отправить</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

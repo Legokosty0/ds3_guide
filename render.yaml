@@ -1,0 +1,20 @@
+version: 1
+
+services:
+  - type: web
+    name: ds3-guide
+    runtime: python
+    region: oregon
+    plan: free
+    envVars:
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: WEB_CONCURRENCY
+        value: "4"
+    buildCommand: "pip install -r requirements.txt && python manage.py collectstatic --no-input && python manage.py migrate"
+    startCommand: "gunicorn ds3_guide.wsgi:application --bind 0.0.0.0:$PORT"
+    healthCheckPath: /
